@@ -1,44 +1,27 @@
-# vCard - Personal portfolio
+# Phongsathorn Lansettha — Portfolio
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Personal portfolio website for **Phongsathorn Lansettha (9teedev)**, Backend Developer & Computer Science student at Udon Rajabhat University.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+Live site: [https://9teeedev.github.io/](https://9teeedev.github.io/)
 
-## Demo
+## Overview
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+- **About**: Introduction, core engineering services, tech stack, awards & activities gallery, and certificates.
+- **Resume**: Education, experience, and categorized technical skills.
+- **Portfolio**: Featured projects (`Postkub`, `Srikotaboon`, `CheckIn`, `Face Recognition Attendance`) with detail lightbox and links.
+- **Contact**: Location map and `mailto:` contact form with client-side validation.
 
-## Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
+## Local Development & Tests
 
 ```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
-```
+# Serve locally
+python3 -m http.server 4173
 
-Windows:
-
-```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
+# Run headless Chrome checks (Node 22+)
+node tests/awards.test.mjs
 ```
 
 ## Contact
 
-If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).
-
-## License
-
-MIT
+- Email: `phongsathornlan@gmail.com`
+- GitHub: [@9teeedev](https://github.com/9teeedev)
