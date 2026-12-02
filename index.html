@@ -1254,17 +1254,26 @@
 
           <h3 class="h3 form-title">Contact Form</h3>
 
-          <form action="#" class="form" data-form>
+          <form action="mailto:phongsathornlan@gmail.com" method="post" enctype="text/plain" class="form" data-form novalidate>
 
             <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+              <div class="form-field">
+                <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+                <p class="form-error" data-form-error="fullname" aria-live="polite"></p>
+              </div>
 
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+              <div class="form-field">
+                <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+                <p class="form-error" data-form-error="email" aria-live="polite"></p>
+              </div>
             </div>
 
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+            <div class="form-field form-field--message">
+              <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+              <p class="form-error" data-form-error="message" aria-live="polite"></p>
+            </div>
 
-            <button class="form-btn" type="submit" disabled data-form-btn>
+            <button class="form-btn" type="submit" data-form-btn>
               <ion-icon name="paper-plane"></ion-icon>
               <span>Send Message</span>
             </button>

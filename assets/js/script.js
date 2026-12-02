@@ -230,19 +230,68 @@ for (let i = 0; i < filterBtn.length; i++) {
 // contact form variables
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
 
-// add event to all form input field
+const formErrorMessages = {
+  fullname: "Please enter your full name.",
+  email: "Please enter your email address.",
+  emailInvalid: "Please enter a valid email address.",
+  message: "Please enter your message."
+};
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validateFormField = function (input) {
+  const value = input.value.trim();
+  const errorEl = form?.querySelector(`[data-form-error="${input.name}"]`);
+  let errorMessage = "";
+
+  if (!value) {
+    errorMessage = formErrorMessages[input.name] || "This field is required.";
+  } else if (input.type === "email" && (!input.checkValidity() || !emailPattern.test(value))) {
+    errorMessage = formErrorMessages.emailInvalid;
+  }
+
+  input.classList.toggle("is-invalid", Boolean(errorMessage));
+  input.setAttribute("aria-invalid", errorMessage ? "true" : "false");
+  if (errorEl) errorEl.textContent = errorMessage;
+
+  return !errorMessage;
+};
+
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
+    if (this.classList.contains("is-invalid")) {
+      validateFormField(this);
+    }
+  });
+}
 
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let firstInvalid = null;
+    for (let i = 0; i < formInputs.length; i++) {
+      if (!validateFormField(formInputs[i]) && !firstInvalid) {
+        firstInvalid = formInputs[i];
+      }
     }
 
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    const fullname = String(data.get("fullname") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    const subject = `Portfolio Contact from ${fullname}`;
+    const body = `Name: ${fullname}\nEmail: ${email}\n\n${message}`;
+    const recipient = "phongsathornlan@gmail.com";
+
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 
