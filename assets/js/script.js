@@ -16,8 +16,8 @@ sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); }
 
 
 
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
+// testimonials / awards / certificates / projects modal variables
+const testimonialsItem = document.querySelectorAll("[data-testimonials-item], [data-cert-item], [data-project-item]");
 const modalContainer = document.querySelector("[data-modal-container]");
 const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
 const overlay = document.querySelector("[data-overlay]");
@@ -26,6 +26,42 @@ const overlay = document.querySelector("[data-overlay]");
 const modalImg = document.querySelector("[data-modal-img]");
 const modalTitle = document.querySelector("[data-modal-title]");
 const modalText = document.querySelector("[data-modal-text]");
+
+// award gallery variables
+const modalFigure = document.querySelector(".awards-modal-figure");
+const modalPrevBtn = document.querySelector("[data-modal-prev]");
+const modalNextBtn = document.querySelector("[data-modal-next]");
+const modalCount = document.querySelector("[data-modal-count]");
+
+let gallery = [];
+let galleryIndex = 0;
+
+const showGalleryImage = function () {
+  modalFigure.classList.toggle("no-image", gallery.length === 0);
+  modalFigure.classList.toggle("has-gallery", gallery.length > 1);
+
+  if (gallery.length > 0) {
+    modalImg.src = gallery[galleryIndex];
+    modalCount.textContent = (galleryIndex + 1) + " / " + gallery.length;
+  }
+
+}
+
+const stepGallery = function (step) {
+
+  if (gallery.length < 2) return;
+
+  galleryIndex = (galleryIndex + step + gallery.length) % gallery.length;
+  showGalleryImage();
+
+}
+
+// hide the figure while a gallery image cannot load
+modalImg.addEventListener("load", function () { modalFigure.classList.remove("no-image"); });
+modalImg.addEventListener("error", function () { modalFigure.classList.add("no-image"); });
+
+modalPrevBtn.addEventListener("click", function () { stepGallery(-1); });
+modalNextBtn.addEventListener("click", function () { stepGallery(1); });
 
 // modal toggle function
 const testimonialsModalFunc = function () {
@@ -36,12 +72,42 @@ const testimonialsModalFunc = function () {
 // add click event to all modal items
 for (let i = 0; i < testimonialsItem.length; i++) {
 
-  testimonialsItem[i].addEventListener("click", function () {
+  testimonialsItem[i].addEventListener("click", function (e) {
 
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
+    e.preventDefault();
+
+    // gallery: every image listed on the card, or the card image alone
+    const cardImg = this.querySelector("[data-testimonials-avatar]");
+    const rawGallery = this.dataset.awardImages ?? this.dataset.galleryImages;
+
+    gallery = rawGallery ? JSON.parse(rawGallery)
+      : (cardImg.naturalWidth > 0 ? [cardImg.getAttribute("src")] : []);
+    galleryIndex = 0;
+
+    modalImg.alt = cardImg.alt;
+    showGalleryImage();
+    modalTitle.innerHTML = this.querySelector("[data-testimonials-title], .project-title").innerHTML;
+
+    const textEl = this.querySelector("[data-testimonials-text]");
+    if (textEl) {
+      modalText.innerHTML = textEl.innerHTML;
+    } else {
+      modalText.textContent = "";
+      if (this.dataset.projectDesc) {
+        const p = document.createElement("p");
+        p.textContent = this.dataset.projectDesc;
+        modalText.appendChild(p);
+      }
+      if (this.dataset.projectUrl) {
+        const link = document.createElement("a");
+        link.className = "modal-project-link";
+        link.href = this.dataset.projectUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = this.dataset.projectUrlLabel || this.dataset.projectUrl;
+        modalText.appendChild(link);
+      }
+    }
 
     testimonialsModalFunc();
 
@@ -52,6 +118,52 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 // add click event to modal close button
 modalCloseBtn.addEventListener("click", testimonialsModalFunc);
 overlay.addEventListener("click", testimonialsModalFunc);
+
+
+
+// add keyboard event (Enter / Space) to all modal items
+for (let i = 0; i < testimonialsItem.length; i++) {
+
+  testimonialsItem[i].addEventListener("keydown", function (e) {
+
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      this.click();
+    }
+
+  });
+
+}
+
+// close modal with Escape key, browse the gallery with arrow keys
+document.addEventListener("keydown", function (e) {
+
+  if (!modalContainer.classList.contains("active")) return;
+
+  if (e.key === "Escape") {
+    testimonialsModalFunc();
+  } else if (e.key === "ArrowLeft") {
+    stepGallery(-1);
+  } else if (e.key === "ArrowRight") {
+    stepGallery(1);
+  }
+
+});
+
+
+
+// award, certificate, and project images: show the icon fallback until the image file exists
+const awardImgs = document.querySelectorAll(".awards-figure img, .project-img img");
+
+for (let i = 0; i < awardImgs.length; i++) {
+
+  awardImgs[i].addEventListener("error", function () { this.parentElement.classList.add("no-image"); });
+
+  if (awardImgs[i].complete && awardImgs[i].naturalWidth === 0) {
+    awardImgs[i].parentElement.classList.add("no-image");
+  }
+
+}
 
 
 

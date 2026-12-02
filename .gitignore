@@ -1,0 +1,14 @@
+.DS_Store
+ResumeThai.jpg
+assets/images/MyPics.JPG
+
+# Raw source folders (web uses optimized copies in assets/images/)
+assets/images/Certificate/
+assets/images/Competitive Programming 2025/
+assets/images/ICPC/
+assets/images/NSC/
+assets/images/Project/
+assets/images/UDRUStartup/
+assets/images/อบรมAIChatbotให้พยาบาล/
+assets/images/อบรมDataStudioให้บุคลากร/
+assets/images/อบรมRoblox/
