@@ -1,5 +1,10 @@
 'use strict';
 
+const i18n = window.portfolioI18n;
+const t = function (key, fallback) {
+  return i18n ? i18n.t(key) : (fallback ?? key);
+};
+
 
 
 // element toggle function
@@ -35,6 +40,40 @@ const modalCount = document.querySelector("[data-modal-count]");
 
 let gallery = [];
 let galleryIndex = 0;
+let activeModalTrigger = null;
+
+const renderModalContent = function (trigger) {
+  if (!trigger) return;
+
+  modalTitle.innerHTML = trigger.querySelector("[data-testimonials-title], .project-title").innerHTML;
+
+  const textEl = trigger.querySelector("[data-testimonials-text]");
+  if (textEl) {
+    modalText.innerHTML = textEl.innerHTML;
+  } else {
+    modalText.textContent = "";
+    const projectDesc = trigger.dataset.projectDescKey
+      ? t(trigger.dataset.projectDescKey, trigger.dataset.projectDesc)
+      : trigger.dataset.projectDesc;
+    if (projectDesc) {
+      const p = document.createElement("p");
+      p.textContent = projectDesc;
+      modalText.appendChild(p);
+    }
+    if (trigger.dataset.projectUrl) {
+      const link = document.createElement("a");
+      link.className = "modal-project-link";
+      link.href = trigger.dataset.projectUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const label = trigger.dataset.projectUrlLabelKey
+        ? t(trigger.dataset.projectUrlLabelKey, trigger.dataset.projectUrlLabel)
+        : trigger.dataset.projectUrlLabel;
+      link.textContent = label || trigger.dataset.projectUrl;
+      modalText.appendChild(link);
+    }
+  }
+};
 
 const showGalleryImage = function () {
   modalFigure.classList.toggle("no-image", gallery.length === 0);
@@ -86,28 +125,8 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 
     modalImg.alt = cardImg.alt;
     showGalleryImage();
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title], .project-title").innerHTML;
-
-    const textEl = this.querySelector("[data-testimonials-text]");
-    if (textEl) {
-      modalText.innerHTML = textEl.innerHTML;
-    } else {
-      modalText.textContent = "";
-      if (this.dataset.projectDesc) {
-        const p = document.createElement("p");
-        p.textContent = this.dataset.projectDesc;
-        modalText.appendChild(p);
-      }
-      if (this.dataset.projectUrl) {
-        const link = document.createElement("a");
-        link.className = "modal-project-link";
-        link.href = this.dataset.projectUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = this.dataset.projectUrlLabel || this.dataset.projectUrl;
-        modalText.appendChild(link);
-      }
-    }
+    activeModalTrigger = this;
+    renderModalContent(this);
 
     testimonialsModalFunc();
 
@@ -172,6 +191,7 @@ const select = document.querySelector("[data-select]");
 const selectItems = document.querySelectorAll("[data-select-item]");
 const selectValue = document.querySelector("[data-selecct-value]");
 const filterBtn = document.querySelectorAll("[data-filter-btn]");
+let activeFilterValue = null;
 
 select.addEventListener("click", function () { elementToggleFunc(this); });
 
@@ -179,10 +199,21 @@ select.addEventListener("click", function () { elementToggleFunc(this); });
 for (let i = 0; i < selectItems.length; i++) {
   selectItems[i].addEventListener("click", function () {
 
-    let selectedValue = this.innerText.toLowerCase();
+    let selectedValue = (this.dataset.filterValue || this.innerText).toLowerCase();
+    activeFilterValue = selectedValue;
     selectValue.innerText = this.innerText;
     elementToggleFunc(select);
     filterFunc(selectedValue);
+
+    for (let j = 0; j < filterBtn.length; j++) {
+      const btnValue = (filterBtn[j].dataset.filterValue || filterBtn[j].innerText).toLowerCase();
+      if (btnValue === selectedValue) {
+        lastClickedBtn.classList.remove("active");
+        filterBtn[j].classList.add("active");
+        lastClickedBtn = filterBtn[j];
+        break;
+      }
+    }
 
   });
 }
@@ -213,7 +244,8 @@ for (let i = 0; i < filterBtn.length; i++) {
 
   filterBtn[i].addEventListener("click", function () {
 
-    let selectedValue = this.innerText.toLowerCase();
+    let selectedValue = (this.dataset.filterValue || this.innerText).toLowerCase();
+    activeFilterValue = selectedValue;
     selectValue.innerText = this.innerText;
     filterFunc(selectedValue);
 
@@ -231,11 +263,16 @@ for (let i = 0; i < filterBtn.length; i++) {
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 
-const formErrorMessages = {
+const formErrorFallback = {
   fullname: "Please enter your full name.",
   email: "Please enter your email address.",
   emailInvalid: "Please enter a valid email address.",
-  message: "Please enter your message."
+  message: "Please enter your message.",
+  required: "This field is required."
+};
+
+const getFormErrorMessage = function (key) {
+  return t(`contact.error.${key}`, formErrorFallback[key] || formErrorFallback.required);
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -246,9 +283,9 @@ const validateFormField = function (input) {
   let errorMessage = "";
 
   if (!value) {
-    errorMessage = formErrorMessages[input.name] || "This field is required.";
+    errorMessage = getFormErrorMessage(input.name);
   } else if (input.type === "email" && (!input.checkValidity() || !emailPattern.test(value))) {
-    errorMessage = formErrorMessages.emailInvalid;
+    errorMessage = getFormErrorMessage("emailInvalid");
   }
 
   input.classList.toggle("is-invalid", Boolean(errorMessage));
@@ -287,8 +324,8 @@ if (form) {
     const email = String(data.get("email") || "").trim();
     const message = String(data.get("message") || "").trim();
 
-    const subject = `Portfolio Contact from ${fullname}`;
-    const body = `Name: ${fullname}\nEmail: ${email}\n\n${message}`;
+    const subject = `${t("contact.mailtoSubject", "Portfolio Contact from")} ${fullname}`;
+    const body = `${t("contact.mailtoNameLabel", "Name")}: ${fullname}\n${t("contact.mailtoEmailLabel", "Email")}: ${email}\n\n${message}`;
     const recipient = "phongsathornlan@gmail.com";
 
     window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -305,16 +342,44 @@ const pages = document.querySelectorAll("[data-page]");
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
+    const targetPage = (this.dataset.navTarget || this.textContent.trim()).toLowerCase();
+
+    for (let j = 0; j < pages.length; j++) {
+      if (targetPage === pages[j].dataset.page) {
+        pages[j].classList.add("active");
+        navigationLinks[j].classList.add("active");
         window.scrollTo(0, 0);
       } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+        pages[j].classList.remove("active");
+        navigationLinks[j].classList.remove("active");
       }
     }
 
   });
+}
+
+if (i18n) {
+  i18n.onChange(function () {
+    if (activeFilterValue) {
+      for (let i = 0; i < filterBtn.length; i++) {
+        const btnValue = (filterBtn[i].dataset.filterValue || filterBtn[i].innerText).toLowerCase();
+        if (btnValue === activeFilterValue) {
+          selectValue.innerText = filterBtn[i].innerText;
+          break;
+        }
+      }
+    }
+
+    for (let i = 0; i < formInputs.length; i++) {
+      if (formInputs[i].classList.contains("is-invalid")) {
+        validateFormField(formInputs[i]);
+      }
+    }
+
+    if (modalContainer.classList.contains("active") && activeModalTrigger) {
+      renderModalContent(activeModalTrigger);
+    }
+  });
+
+  i18n.init();
 }

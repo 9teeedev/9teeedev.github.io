@@ -74,7 +74,7 @@
    */
 
   /* font-family */
-  --ff-poppins: 'Poppins', sans-serif;
+  --ff-poppins: 'Poppins', 'Prompt', sans-serif;
 
   /* font-size */
   --fs-1: 24px;
@@ -343,8 +343,11 @@ main {
   font-size: var(--fs-3);
   font-weight: var(--fw-500);
   letter-spacing: -0.25px;
+  line-height: 1.35;
   margin-bottom: 10px;
 }
+
+.info-content .name-last { display: block; }
 
 .info-content .title {
   color: var(--white-1);
@@ -2237,6 +2240,49 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .project-ext-link:hover { text-decoration: underline; }
+
+.navbar-lang {
+  display: flex;
+  align-items: center;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--eerie-black-1);
+  border: 1px solid var(--jet);
+}
+
+.lang-btn {
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--light-gray-70);
+  font-size: 11px;
+  font-weight: var(--fw-500);
+  letter-spacing: 0.4px;
+  line-height: 1;
+  transition: color var(--transition-1), background var(--transition-1);
+}
+
+.lang-btn:hover,
+.lang-btn:focus-visible { color: var(--white-2); }
+
+.lang-btn.active {
+  background: var(--onyx);
+  color: var(--orange-yellow-crayola);
+}
+
+@media (min-width: 580px) {
+
+  .lang-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+}
 
 @media (prefers-reduced-motion: reduce) {
 

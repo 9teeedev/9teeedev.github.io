@@ -23,7 +23,7 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -47,13 +47,16 @@
         </figure>
 
         <div class="info-content">
-          <h1 class="name" title="Phongsathorn Lansettha">Phongsathorn Lansettha</h1>
+          <h1 class="name" title="Phongsathorn Lansettha" data-i18n-title="sidebar.name">
+            <span data-i18n="sidebar.firstName">Phongsathorn</span>
+            <span class="name-last" data-i18n="sidebar.lastName">Lansettha</span>
+          </h1>
 
           <p class="title">Backend Developer</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
+          <span data-i18n="sidebar.showContacts">Show Contacts</span>
 
           <ion-icon name="chevron-down"></ion-icon>
         </button>
@@ -73,7 +76,7 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Email</p>
+              <p class="contact-title" data-i18n="sidebar.email">Email</p>
 
               <a href="mailto:phongsathornlan@gmail.com" class="contact-link">phongsathornlan@gmail.com</a>
             </div>
@@ -87,7 +90,7 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Phone</p>
+              <p class="contact-title" data-i18n="sidebar.phone">Phone</p>
 
               <a href="tel:+66826905537" class="contact-link">082-690-5537</a>
             </div>
@@ -101,9 +104,9 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Location</p>
+              <p class="contact-title" data-i18n="sidebar.location">Location</p>
 
-              <address>Nong Kwang, Ban Muang, Sakon Nakhon 47140</address>
+              <address data-i18n="sidebar.address">Nong Kwang, Ban Muang, Sakon Nakhon 47140</address>
             </div>
 
           </li>
@@ -169,19 +172,26 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
+            <button class="navbar-link  active" data-nav-link data-nav-target="about" data-i18n="nav.about">About</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
+            <button class="navbar-link" data-nav-link data-nav-target="resume" data-i18n="nav.resume">Resume</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
+            <button class="navbar-link" data-nav-link data-nav-target="portfolio" data-i18n="nav.portfolio">Portfolio</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
+            <button class="navbar-link" data-nav-link data-nav-target="contact" data-i18n="nav.contact">Contact</button>
+          </li>
+
+          <li class="navbar-item navbar-lang">
+            <div class="lang-switch" role="group" aria-label="Switch language" data-i18n-aria="nav.langSwitchAria">
+              <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang-btn="th" aria-pressed="false">TH</button>
+            </div>
           </li>
 
         </ul>
@@ -199,17 +209,17 @@
       <article class="about  active" data-page="about">
 
         <header>
-          <h2 class="h2 article-title">About me</h2>
+          <h2 class="h2 article-title" data-i18n="about.title">About me</h2>
         </header>
 
         <section class="about-text">
-          <p>
+          <p data-i18n="about.bio1">
             I'm a third-year Computer Science student at Udon Rajabhat University (GPAX 3.85) with a passion for building
             software and designing backend systems. I have hands-on experience developing web systems, applications,
             database design and automation for organisations and clients.
           </p>
 
-          <p>
+          <p data-i18n="about.bio2">
             I also bring algorithmic problem-solving skills from competing in ACM ICPC at the national level, and I'm
             always eager to learn new technologies and work with software development teams.
           </p>
@@ -222,7 +232,7 @@
 
         <section class="service">
 
-          <h3 class="h3 service-title">What i'm doing</h3>
+          <h3 class="h3 service-title" data-i18n="about.serviceTitle">What i'm doing</h3>
 
           <ul class="service-list">
 
@@ -233,9 +243,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Backend &amp; API Development</h4>
+                <h4 class="h4 service-item-title" data-i18n="about.service1.title">Backend &amp; API Development</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="about.service1.text">
                   Building reliable RESTful APIs and server-side systems with Node.js, Next.js API Routes, and Prisma ORM.
                 </p>
               </div>
@@ -249,9 +259,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Database &amp; System Design</h4>
+                <h4 class="h4 service-item-title" data-i18n="about.service2.title">Database &amp; System Design</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="about.service2.text">
                   Designing relational schemas, ER diagrams, and data flows for PostgreSQL, Supabase, MySQL, and SQLite.
                 </p>
               </div>
@@ -265,9 +275,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Automation &amp; Integration</h4>
+                <h4 class="h4 service-item-title" data-i18n="about.service3.title">Automation &amp; Integration</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="about.service3.text">
                   Connecting workflows and bots using n8n, LINE Messaging API, and scheduled SaaS automation.
                 </p>
               </div>
@@ -281,9 +291,9 @@
               </div>
 
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Frontend &amp; Deployment</h4>
+                <h4 class="h4 service-item-title" data-i18n="about.service4.title">Frontend &amp; Deployment</h4>
 
-                <p class="service-item-text">
+                <p class="service-item-text" data-i18n="about.service4.text">
                   Shipping responsive interfaces with React, Next.js, and Tailwind CSS on Docker, Linux VPS, and Cloudflare.
                 </p>
               </div>
@@ -294,7 +304,7 @@
 
           <div class="tech-stack">
 
-            <h4 class="h4 tech-stack-title">Tech Stack</h4>
+            <h4 class="h4 tech-stack-title" data-i18n="about.techStackTitle">Tech Stack</h4>
 
             <ul class="clients-list has-scrollbar">
 
@@ -451,7 +461,7 @@
 
         <section class="awards">
 
-          <h3 class="h3 awards-title">Awards &amp; Activities</h3>
+          <h3 class="h3 awards-title" data-i18n="awards.title">Awards &amp; Activities</h3>
 
           <ul class="awards-list">
 
@@ -467,12 +477,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>National Software Competition (NSC), Thailand</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.1.title">National Software Competition (NSC), Thailand</h4>
 
-                  <span class="awards-item-result">Regional Winner, 2026</span>
+                  <span class="awards-item-result" data-i18n="awards.1.result">Regional Winner, 2026</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.1.text">
                       Built a working software prototype and won at the regional level, presenting the system
                       architecture to the judges.
                     </p>
@@ -496,12 +506,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>ACM ICPC</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.2.title">ACM ICPC</h4>
 
-                  <span class="awards-item-result">Regional &amp; national rounds, 2026</span>
+                  <span class="awards-item-result" data-i18n="awards.2.result">Regional &amp; national rounds, 2026</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.2.text">
                       Qualified for and competed in both rounds, solving data structure and algorithm problems under
                       strict time limits.
                     </p>
@@ -525,12 +535,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Competitive Programming 2025</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.3.title">Competitive Programming 2025</h4>
 
-                  <span class="awards-item-result">3rd edition, Ubon Ratchathani</span>
+                  <span class="awards-item-result" data-i18n="awards.3.result">3rd edition, Ubon Ratchathani</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.3.text">
                       University-level programming contest held in Ubon Ratchathani province.
                     </p>
                   </div>
@@ -553,12 +563,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>UDRU Startup Competition</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.4.title">UDRU Startup Competition</h4>
 
-                  <span class="awards-item-result">3rd place</span>
+                  <span class="awards-item-result" data-i18n="awards.4.result">3rd place</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.4.text">
                       Team member developing the business innovation concept and designing the prototype system
                       architecture at university level.
                     </p>
@@ -582,12 +592,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Data Studio Workshop</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.5.title">Data Studio Workshop</h4>
 
-                  <span class="awards-item-result">Guest speaker · University Staff</span>
+                  <span class="awards-item-result" data-i18n="awards.5.result">Guest speaker · University Staff</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.5.text">
                       Hands-on workshop on data visualization and digital tools using Google Looker Studio (Data Studio)
                       for university staff.
                     </p>
@@ -611,12 +621,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Roblox Studio Workshop</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="awards.6.title">Roblox Studio Workshop</h4>
 
-                  <span class="awards-item-result">Guest speaker · High School Students</span>
+                  <span class="awards-item-result" data-i18n="awards.6.result">Guest speaker · High School Students</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="awards.6.text">
                       Hands-on game development and scripting workshop using Roblox Studio for high school students.
                     </p>
                   </div>
@@ -638,7 +648,7 @@
 
         <section class="certificates">
 
-          <h3 class="h3 certificates-title">Certificates</h3>
+          <h3 class="h3 certificates-title" data-i18n="certs.title">Certificates</h3>
 
           <ul class="awards-list certificates-list">
 
@@ -653,12 +663,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>B1 Intermediate English</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.1.title">B1 Intermediate English</h4>
 
-                  <span class="awards-item-result">Udon Thani Rajabhat University · 2025</span>
+                  <span class="awards-item-result" data-i18n="certs.1.result">Udon Thani Rajabhat University · 2025</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.1.text">
                       Completed the Udon Thani Rajabhat University English Test at B1 Intermediate Level.
                     </p>
                   </div>
@@ -679,12 +689,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Cybersecurity Foundation</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.2.title">Cybersecurity Foundation</h4>
 
-                  <span class="awards-item-result">NCSA / THNCA · 2025</span>
+                  <span class="awards-item-result" data-i18n="certs.2.result">NCSA / THNCA · 2025</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.2.text">
                       Completed the 21-hour Cybersecurity Foundation Course via NCSA e-Learning.
                     </p>
                   </div>
@@ -705,12 +715,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>AI Skills for All</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.3.title">AI Skills for All</h4>
 
-                  <span class="awards-item-result">NCSA &amp; Microsoft Thailand · 2025</span>
+                  <span class="awards-item-result" data-i18n="certs.3.result">NCSA &amp; Microsoft Thailand · 2025</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.3.text">
                       Completed the online AI Skills for All training program by NCSA and Microsoft Thailand.
                     </p>
                   </div>
@@ -731,12 +741,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Design Thinking in Practice</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.4.title">Design Thinking in Practice</h4>
 
-                  <span class="awards-item-result">NIA &amp; SET e-Learning · 2025</span>
+                  <span class="awards-item-result" data-i18n="certs.4.result">NIA &amp; SET e-Learning · 2025</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.4.text">
                       Completed the Design Thinking in Practice e-Learning course by NIA and the Stock Exchange of Thailand.
                     </p>
                   </div>
@@ -757,12 +767,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Entrepreneurial Mindset</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.5.title">Entrepreneurial Mindset</h4>
 
-                  <span class="awards-item-result">NIA &amp; SET e-Learning · 2025</span>
+                  <span class="awards-item-result" data-i18n="certs.5.result">NIA &amp; SET e-Learning · 2025</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.5.text">
                       Completed the Entrepreneurial Mindset e-Learning course by NIA and the Stock Exchange of Thailand.
                     </p>
                   </div>
@@ -783,12 +793,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Network &amp; Security (Lv. 4–5)</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.6.title">Network &amp; Security (Lv. 4–5)</h4>
 
-                  <span class="awards-item-result">TPQI · 2023 (5 Certificates)</span>
+                  <span class="awards-item-result" data-i18n="certs.6.result">TPQI · 2023 (5 Certificates)</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.6.text">
                       Completed 5 competency training modules in Digital Industry: Network &amp; Security (Level 4–5) by TPQI.
                     </p>
                   </div>
@@ -809,12 +819,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Investment Risk &amp; Return</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.7.title">Investment Risk &amp; Return</h4>
 
-                  <span class="awards-item-result">SET &amp; SLF e-Learning · 2024</span>
+                  <span class="awards-item-result" data-i18n="certs.7.result">SET &amp; SLF e-Learning · 2024</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.7.text">
                       Completed the e-Learning course on investment returns and risk management by SET and SLF.
                     </p>
                   </div>
@@ -835,12 +845,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Investment Products</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.8.title">Investment Products</h4>
 
-                  <span class="awards-item-result">SET &amp; SLF e-Learning · 2024</span>
+                  <span class="awards-item-result" data-i18n="certs.8.result">SET &amp; SLF e-Learning · 2024</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.8.text">
                       Completed the e-Learning course on investment product fundamentals by SET and SLF.
                     </p>
                   </div>
@@ -861,12 +871,12 @@
 
                 <div class="awards-content">
 
-                  <h4 class="h4 awards-item-title" data-testimonials-title>Portfolio Management</h4>
+                  <h4 class="h4 awards-item-title" data-testimonials-title data-i18n="certs.9.title">Portfolio Management</h4>
 
-                  <span class="awards-item-result">SET &amp; SLF e-Learning · 2024</span>
+                  <span class="awards-item-result" data-i18n="certs.9.result">SET &amp; SLF e-Learning · 2024</span>
 
                   <div class="awards-text" data-testimonials-text>
-                    <p>
+                    <p data-i18n="certs.9.text">
                       Completed the e-Learning course on resilient stock portfolio adjustment by SET and SLF.
                     </p>
                   </div>
@@ -893,7 +903,7 @@
       <article class="resume" data-page="resume">
 
         <header>
-          <h2 class="h2 article-title">Resume</h2>
+          <h2 class="h2 article-title" data-i18n="resume.title">Resume</h2>
         </header>
 
         <section class="timeline">
@@ -903,18 +913,18 @@
               <ion-icon name="book-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Education</h3>
+            <h3 class="h3" data-i18n="resume.educationTitle">Education</h3>
           </div>
 
           <ol class="timeline-list">
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Udon Rajabhat University</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="resume.edu1.school">Udon Rajabhat University</h4>
 
-              <span>2024 — Present</span>
+              <span data-i18n="resume.edu1.period">2024 — Present</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="resume.edu1.desc">
                 Bachelor's degree in Computer Science, Faculty of Science and Technology (currently in year 3). GPAX: 3.85
               </p>
 
@@ -922,11 +932,11 @@
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Sawang Daen Din Technical College</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="resume.edu2.school">Sawang Daen Din Technical College</h4>
 
-              <span>2021 — 2023</span>
+              <span data-i18n="resume.edu2.period">2021 — 2023</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="resume.edu2.desc">
                 Vocational certificate (ปวช.) in Information Technology.
               </p>
 
@@ -943,18 +953,18 @@
               <ion-icon name="book-outline"></ion-icon>
             </div>
 
-            <h3 class="h3">Experience</h3>
+            <h3 class="h3" data-i18n="resume.experienceTitle">Experience</h3>
           </div>
 
           <ol class="timeline-list">
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Student Intern, CP All Public Company Limited (7-Eleven)</h4>
+              <h4 class="h4 timeline-item-title" data-i18n="resume.exp1.role">Student Intern, CP All Public Company Limited (7-Eleven)</h4>
 
-              <span>Internship</span>
+              <span data-i18n="resume.exp1.period">Internship</span>
 
-              <p class="timeline-text">
+              <p class="timeline-text" data-i18n="resume.exp1.desc">
                 Managed product stock, kept the store front in order and served customers under company standards.
                 Practised teamwork, on-the-spot problem solving and responsibility under pressure.
               </p>
@@ -967,12 +977,12 @@
 
         <section class="skill">
 
-          <h3 class="h3 skills-title">My skills</h3>
+          <h3 class="h3 skills-title" data-i18n="resume.skillsTitle">My skills</h3>
 
           <div class="skill-tags-card content-card">
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">Languages</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.languages">Languages</h5>
               <div class="skill-tag-list">
                 <span class="skill-tag"><img src="./assets/images/tech-typescript.svg" alt="" width="16" height="16" loading="lazy">TypeScript</span>
                 <span class="skill-tag"><img src="./assets/images/tech-javascript.svg" alt="" width="16" height="16" loading="lazy">JavaScript</span>
@@ -985,7 +995,7 @@
             </div>
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">Backend &amp; Web</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.backendWeb">Backend &amp; Web</h5>
               <div class="skill-tag-list">
                 <span class="skill-tag"><img src="./assets/images/tech-nodejs.svg" alt="" width="16" height="16" loading="lazy">Node.js</span>
                 <span class="skill-tag"><img src="./assets/images/tech-nextjs.svg" alt="" width="16" height="16" loading="lazy">Next.js</span>
@@ -998,7 +1008,7 @@
             </div>
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">Databases &amp; Design</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.databases">Databases &amp; Design</h5>
               <div class="skill-tag-list">
                 <span class="skill-tag"><img src="./assets/images/tech-postgresql.svg" alt="" width="16" height="16" loading="lazy">PostgreSQL</span>
                 <span class="skill-tag"><img src="./assets/images/tech-supabase.svg" alt="" width="16" height="16" loading="lazy">Supabase</span>
@@ -1010,7 +1020,7 @@
             </div>
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">Automation &amp; Infra</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.automation">Automation &amp; Infra</h5>
               <div class="skill-tag-list">
                 <span class="skill-tag"><img src="./assets/images/tech-n8n.svg" alt="" width="16" height="16" loading="lazy">n8n</span>
                 <span class="skill-tag"><img src="./assets/images/tech-line.svg" alt="" width="16" height="16" loading="lazy">LINE Messaging API</span>
@@ -1024,21 +1034,21 @@
             </div>
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">AI &amp; Soft Skills</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.aiSoft">AI &amp; Soft Skills</h5>
               <div class="skill-tag-list">
                 <span class="skill-tag"><img src="./assets/images/tech-claude.svg" alt="" width="16" height="16" loading="lazy">Claude</span>
                 <span class="skill-tag"><img src="./assets/images/tech-openai.svg" alt="" width="16" height="16" loading="lazy">Codex</span>
                 <span class="skill-tag"><img src="./assets/images/tech-gemini.svg" alt="" width="16" height="16" loading="lazy">Gemini</span>
-                <span class="skill-tag">System Analysis &amp; Design</span>
-                <span class="skill-tag">Technical Presentation</span>
+                <span class="skill-tag" data-i18n="resume.skills.soft1">System Analysis &amp; Design</span>
+                <span class="skill-tag" data-i18n="resume.skills.soft2">Technical Presentation</span>
               </div>
             </div>
 
             <div class="skill-tag-group">
-              <h5 class="h5 skill-tag-heading">Human Languages</h5>
+              <h5 class="h5 skill-tag-heading" data-i18n="resume.skills.humanLang">Human Languages</h5>
               <div class="skill-tag-list">
-                <span class="skill-tag">Thai (Native)</span>
-                <span class="skill-tag">English (B1)</span>
+                <span class="skill-tag" data-i18n="resume.skills.thai">Thai (Native)</span>
+                <span class="skill-tag" data-i18n="resume.skills.english">English (B1)</span>
               </div>
             </div>
 
@@ -1059,7 +1069,7 @@
       <article class="portfolio" data-page="portfolio">
 
         <header>
-          <h2 class="h2 article-title">Portfolio</h2>
+          <h2 class="h2 article-title" data-i18n="portfolio.title">Portfolio</h2>
         </header>
 
         <section class="projects">
@@ -1067,19 +1077,19 @@
           <ul class="filter-list">
 
             <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
+              <button class="active" data-filter-btn data-filter-value="all" data-i18n="portfolio.filter.all">All</button>
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Web design</button>
+              <button data-filter-btn data-filter-value="web design" data-i18n="portfolio.filter.webDesign">Web design</button>
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Applications</button>
+              <button data-filter-btn data-filter-value="applications" data-i18n="portfolio.filter.applications">Applications</button>
             </li>
 
             <li class="filter-item">
-              <button data-filter-btn>Web development</button>
+              <button data-filter-btn data-filter-value="web development" data-i18n="portfolio.filter.webDev">Web development</button>
             </li>
 
           </ul>
@@ -1088,7 +1098,7 @@
 
             <button class="filter-select" data-select>
 
-              <div class="select-value" data-selecct-value>Select category</div>
+              <div class="select-value" data-selecct-value data-i18n="portfolio.selectCategory">Select category</div>
 
               <div class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
@@ -1099,19 +1109,19 @@
             <ul class="select-list">
 
               <li class="select-item">
-                <button data-select-item>All</button>
+                <button data-select-item data-filter-value="all" data-i18n="portfolio.filter.all">All</button>
               </li>
 
               <li class="select-item">
-                <button data-select-item>Web design</button>
+                <button data-select-item data-filter-value="web design" data-i18n="portfolio.filter.webDesign">Web design</button>
               </li>
 
               <li class="select-item">
-                <button data-select-item>Applications</button>
+                <button data-select-item data-filter-value="applications" data-i18n="portfolio.filter.applications">Applications</button>
               </li>
 
               <li class="select-item">
-                <button data-select-item>Web development</button>
+                <button data-select-item data-filter-value="web development" data-i18n="portfolio.filter.webDev">Web development</button>
               </li>
 
             </ul>
@@ -1123,7 +1133,9 @@
             <li class="project-item  active" data-filter-item data-category="web development">
               <a href="#" data-project-item data-gallery-images='["./assets/images/project-postkub.jpg"]'
                 data-project-url="https://postkub.com/th" data-project-url-label="Visit Postkub"
-                data-project-desc="Social media management and automated post scheduling SaaS platform.">
+                data-project-url-label-key="portfolio.project1.urlLabel"
+                data-project-desc="Social media management and automated post scheduling SaaS platform."
+                data-project-desc-key="portfolio.project1.desc">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -1136,7 +1148,7 @@
 
                 <h3 class="project-title">Postkub</h3>
 
-                <p class="project-category">Web development</p>
+                <p class="project-category" data-i18n="portfolio.filter.webDev">Web development</p>
 
               </a>
               <a class="project-ext-link" href="https://postkub.com/th" target="_blank" rel="noopener noreferrer">
@@ -1147,7 +1159,9 @@
             <li class="project-item  active" data-filter-item data-category="web development">
               <a href="#" data-project-item data-gallery-images='["./assets/images/project-srikotaboon.jpg"]'
                 data-project-url="https://srikotaboon.vercel.app/" data-project-url-label="Visit Srikotaboon"
-                data-project-desc="Historical and cultural information portal for the Sri Kotaboon Kingdom.">
+                data-project-url-label-key="portfolio.project2.urlLabel"
+                data-project-desc="Historical and cultural information portal for the Sri Kotaboon Kingdom."
+                data-project-desc-key="portfolio.project2.desc">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -1160,7 +1174,7 @@
 
                 <h3 class="project-title">Srikotaboon</h3>
 
-                <p class="project-category">Web development</p>
+                <p class="project-category" data-i18n="portfolio.filter.webDev">Web development</p>
 
               </a>
               <a class="project-ext-link" href="https://srikotaboon.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -1171,7 +1185,9 @@
             <li class="project-item  active" data-filter-item data-category="web development">
               <a href="#" data-project-item data-gallery-images='["./assets/images/project-checkin.jpg"]'
                 data-project-url="https://github.com/9teeedev/CheckIn" data-project-url-label="View on GitHub"
-                data-project-desc="Online attendance and time-tracking system with QR check-in, participation verification, and database reporting.">
+                data-project-url-label-key="portfolio.project3.urlLabel"
+                data-project-desc="Online attendance and time-tracking system with QR check-in, participation verification, and database reporting."
+                data-project-desc-key="portfolio.project3.desc">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -1184,7 +1200,7 @@
 
                 <h3 class="project-title">CheckIn</h3>
 
-                <p class="project-category">Web development</p>
+                <p class="project-category" data-i18n="portfolio.filter.webDev">Web development</p>
 
               </a>
               <a class="project-ext-link" href="https://github.com/9teeedev/CheckIn" target="_blank" rel="noopener noreferrer">
@@ -1195,7 +1211,9 @@
             <li class="project-item  active" data-filter-item data-category="applications">
               <a href="#" data-project-item data-gallery-images='["./assets/images/project-face-attendance.jpg"]'
                 data-project-url="https://github.com/9teeedev/face-recognition-attendance" data-project-url-label="View on GitHub"
-                data-project-desc="Automated attendance system using real-time face detection and recognition to record check-ins accurately and reduce duplication.">
+                data-project-url-label-key="portfolio.project4.urlLabel"
+                data-project-desc="Automated attendance system using real-time face detection and recognition to record check-ins accurately and reduce duplication."
+                data-project-desc-key="portfolio.project4.desc">
 
                 <figure class="project-img">
                   <div class="project-item-icon-box">
@@ -1208,7 +1226,7 @@
 
                 <h3 class="project-title">Face Recognition Attendance</h3>
 
-                <p class="project-category">Applications</p>
+                <p class="project-category" data-i18n="portfolio.filter.applications">Applications</p>
 
               </a>
               <a class="project-ext-link" href="https://github.com/9teeedev/face-recognition-attendance" target="_blank" rel="noopener noreferrer">
@@ -1217,7 +1235,6 @@
             </li>
 
           </ul>
-              </li>
 
 
         </section>
@@ -1239,7 +1256,7 @@
       <article class="contact" data-page="contact">
 
         <header>
-          <h2 class="h2 article-title">Contact</h2>
+          <h2 class="h2 article-title" data-i18n="contact.title">Contact</h2>
         </header>
 
         <section class="mapbox" data-mapbox>
@@ -1252,30 +1269,30 @@
 
         <section class="contact-form">
 
-          <h3 class="h3 form-title">Contact Form</h3>
+          <h3 class="h3 form-title" data-i18n="contact.formTitle">Contact Form</h3>
 
           <form action="mailto:phongsathornlan@gmail.com" method="post" enctype="text/plain" class="form" data-form novalidate>
 
             <div class="input-wrapper">
               <div class="form-field">
-                <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+                <input type="text" name="fullname" class="form-input" placeholder="Full name" data-i18n-placeholder="contact.fullnamePlaceholder" required data-form-input>
                 <p class="form-error" data-form-error="fullname" aria-live="polite"></p>
               </div>
 
               <div class="form-field">
-                <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+                <input type="email" name="email" class="form-input" placeholder="Email address" data-i18n-placeholder="contact.emailPlaceholder" required data-form-input>
                 <p class="form-error" data-form-error="email" aria-live="polite"></p>
               </div>
             </div>
 
             <div class="form-field form-field--message">
-              <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+              <textarea name="message" class="form-input" placeholder="Your Message" data-i18n-placeholder="contact.messagePlaceholder" required data-form-input></textarea>
               <p class="form-error" data-form-error="message" aria-live="polite"></p>
             </div>
 
             <button class="form-btn" type="submit" data-form-btn>
               <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
+              <span data-i18n="contact.sendMessage">Send Message</span>
             </button>
 
           </form>
@@ -1294,18 +1311,18 @@
 
         <section class="testimonials-modal awards-modal">
 
-          <button class="modal-close-btn" data-modal-close-btn>
+          <button class="modal-close-btn" data-modal-close-btn aria-label="Close modal" data-i18n-aria="modal.close">
             <ion-icon name="close-outline"></ion-icon>
           </button>
 
           <figure class="awards-modal-figure">
             <img src="./assets/images/award-1.jpg" alt="UDRU team at NSC 2026, the National Software Contest" data-modal-img>
 
-            <button class="awards-modal-nav" data-modal-prev aria-label="Previous image">
+            <button class="awards-modal-nav" data-modal-prev aria-label="Previous image" data-i18n-aria="modal.prevImage">
               <ion-icon name="chevron-back"></ion-icon>
             </button>
 
-            <button class="awards-modal-nav" data-modal-next aria-label="Next image">
+            <button class="awards-modal-nav" data-modal-next aria-label="Next image" data-i18n-aria="modal.nextImage">
               <ion-icon name="chevron-forward"></ion-icon>
             </button>
 
@@ -1341,6 +1358,7 @@
   <!--
     - custom js link
   -->
+  <script src="./assets/js/i18n.js"></script>
   <script src="./assets/js/script.js"></script>
 
   <!--
